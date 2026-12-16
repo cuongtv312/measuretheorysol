@@ -1,0 +1,121 @@
+\textbf{1.2.7, Criteria for measurability}
+Let $E\subset\R^d$. Show that the following are equivalent:
+\begin{enumerate}
+  \item $E$ is Lebesgue measurable.
+  \item (Outer approximation by open) For every $\varepsilon>0$, one can contain $E$ in an open set $U$ with $\mo(U\setminus E)\le\varepsilon$.
+  \item (Almost open) For every $\varepsilon>0$, one can find an open set $U$ such that $\mo(U\symd E)\le\varepsilon$.
+  \item (Inner approximation by closed) For every $\varepsilon>0$, one can find a closed set $F$ contained in $E$ with $\mo(E\setminus F)\le\varepsilon$.
+  \item (Almost closed) For every $\varepsilon>0$, one can find a closed set $F$ such that $\mo(F\symd E)\le\varepsilon$.
+  \item (Almost measurable) For every $\varepsilon>0$, one can find a Lebesgue measurable set $E_\varepsilon$ such that $\mo(E_\varepsilon\symd E)\le\varepsilon$.
+\end{enumerate}
+
+\textbf{Recall}
+
+Recall term below:
+
+\textbf{Box and volume} A box in $\R^d$ is a Cartesian product $B=I_1\times\cdots\times I_d$ of bounded intervals $I_j\subset\R$ (open, closed or half-open). Its volume is $|B|:=|I_1|\cdots|I_d|$, where $|I_j|$ is the length of $I_j$. 
+
+\textbf{Def 1.2.1. Lebesgue outer measure} For $E\subset\R^d$,
+\[
+  \mo(E):=\inf\Big\{\sum_{n=1}^\infty |B_n| \;:\; B_1,B_2,\ldots \text{ boxes with } E\subset\bigcup_{n=1}^\infty B_n\Big\}\in[0,+\infty].
+\]
+
+\textbf{Def 1.2.2 Lebesgue measurability}  A set $E\subset\R^d$ is Lebesgue measurable if for every $\varepsilon>0$ there exists an open set $U\subset\R^d$ containing $E$ such that $\mo(U\setminus E)\le\varepsilon$.
+
+\textbf{Exercise 1.2.3, Outer measure axioms} 
+\begin{enumerate}
+  \item (Empty set) $\mo(\emptyset)=0$.
+  \item (Monotonicity) If $E\subset F\subset\R^d$, then $\mo(E)\le\mo(F)$.
+  \item (Countable subadditivity) If $E_1,E_2,\ldots\subset\R^d$, then $\mo\big(\bigcup_{n=1}^\infty E_n\big)\le\sum_{n=1}^\infty \mo(E_n)$.
+\end{enumerate}
+Together, (i) and (iii) give \emph{finite subadditivity}: $\mo(E_1\cup\cdots\cup E_k)\le\mo(E_1)+\cdots+\mo(E_k)$.
+
+\textbf{Lemma 1.2.12 Outer regularity}
+For every $E\subset\R^d$,
+\[
+  \mo(E)=\inf_{E\subset U,\ U \text{ open}}\mo(U).
+\]
+In particular, if $\mo(E)\le\varepsilon$ then there is an open $V\supseteq E$ with $\mo(V)\le 2\varepsilon$. (Indeed, the infimum equals $\mo(E)\le\varepsilon<2\varepsilon$, so some open $V\supseteq E$ has $\mo(V)<2\varepsilon$.)
+
+\textbf{Lemma 1.2.13 Existence of Lebesgue measurable sets}
+\begin{enumerate}
+  \item Every open set is Lebesgue measurable.
+  \item Every closed set is Lebesgue measurable.
+  \setcounter{enumi}{4}
+  \item If $E\subset\R^d$ is Lebesgue measurable, then so is its complement $\R^d\setminus E$.
+\end{enumerate}
+
+Remember that the complement of an open set is closed. A finite union of open sets is open.
+
+\textbf{Proof}
+
+We prove
+\[
+  \text{(i)}\Leftrightarrow\text{(ii)}\Rightarrow\text{(iii)}\Rightarrow\text{(vi)}\Rightarrow\text{(ii)},
+  \qquad
+  \text{(i)}\Rightarrow\text{(iv)}\Rightarrow\text{(v)}\Rightarrow\text{(vi)}.
+\]
+The first chain shows that (i), (ii), (iii) and (vi) are equivalent. The second chain puts (iv) and (v) between (i) and (vi), so they are equivalent to the rest too. Fix $\varepsilon>0$ throughout.
+
+(i) $\Leftrightarrow$ (ii)
+Statement (ii) is word for word the condition in Definition 1.2.2.
+
+(ii) $\Rightarrow$ (iii)
+By (ii), take an open $U\supseteq E$ with $\mo(U\setminus E)\le\varepsilon$. Since $E\subset U$, we have $E\setminus U=\emptyset$, so
+\[
+  U\symd E=(U\setminus E)\cup(E\setminus U)=U\setminus E.
+\]
+Hence $\mo(U\symd E)=\mo(U\setminus E)\le\varepsilon$.
+
+(iii) $\Rightarrow$ (vi)
+By (iii), take an open $U$ with $\mo(U\symd E)\le\varepsilon$. By Lemma 1.2.13(i), $U$ is Lebesgue measurable. So $E_\varepsilon:=U$.
+
+(i) $\Rightarrow$ (iv)
+Suppose $E$ is measurable. By Lemma 1.2.13(v), $E^c$ is measurable. By Definition 1.2.2 applied to $E^c$, there is an open $U\supseteq E^c$ with $\mo(U\setminus E^c)\le\varepsilon$. Let $F:=U^c$.
+\begin{itemize}
+  \item $F$ is closed, as the complement of an open set.
+  \item $F\subset E$: from $E^c\subset U$ we get $U^c\subset E$.
+  \item $E\setminus F=E\cap F^c=E\cap U=U\setminus E^c$.
+\end{itemize}
+Therefore $\mo(E\setminus F)=\mo(U\setminus E^c)\le\varepsilon$.
+
+(iv) $\Rightarrow$ (v)
+By (iv), take a closed $F\subset E$ with $\mo(E\setminus F)\le\varepsilon$. Since $F\setminus E=\emptyset$, we have $F\symd E=E\setminus F$. So $\mo(F\symd E)\le\varepsilon$.
+
+(v) $\Rightarrow$ (vi)
+By (v), take a closed $F$ with $\mo(F\symd E)\le\varepsilon$. By Lemma 1.2.13(ii), $F$ is measurable. So $E_\varepsilon:=F$.
+
+(vi) $\Rightarrow$ (ii)
+
+ By (vi), take a measurable set $E_\varepsilon$ with $\mo(E_\varepsilon\symd E)\le\varepsilon$. Since $E\setminus E_\varepsilon$ and $E_\varepsilon\setminus E$ are both subsets of $E_\varepsilon\symd E$, monotonicity gives
+\[
+  \mo(E\setminus E_\varepsilon)\le\varepsilon,\qquad \mo(E_\varepsilon\setminus E)\le\varepsilon. \tag{1}
+\]
+
+\textbf{cover $E_\varepsilon$.} Since $E_\varepsilon$ is measurable, Definition 1.2.2 gives an open $U\supseteq E_\varepsilon$ with
+\[
+  \mo(U\setminus E_\varepsilon)\le\varepsilon. \tag{2}
+\]
+
+\textbf{cover the leftover.} By (1) and outer regularity (Lemma 1.2.12), there is an open $V\supseteq E\setminus E_\varepsilon$ with
+\[
+  \mo(V)\le 2\varepsilon. \tag{3}
+\]
+
+\textbf{the open cover of $E$} Let $W:=U\cup V$. It is open, as a union of open sets. It contains $E$: if $x\in E$ lies in $E_\varepsilon$, then $x\in U$; otherwise $x\in E\setminus E_\varepsilon\subset V$.
+
+\textbf{where $W\setminus E$ lies} We claim
+\[
+  W\setminus E\;\subset\;(U\setminus E_\varepsilon)\,\cup\,(E_\varepsilon\setminus E)\,\cup\, V. \tag{4}
+\]
+Let $x\in W\setminus E$. If $x\in V$ we are done. Otherwise $x\in U$ and $x\notin E$. If $x\notin E_\varepsilon$, then $x\in U\setminus E_\varepsilon$. If $x\in E_\varepsilon$, then $x\in E_\varepsilon\setminus E$.
+
+ By (4), monotonicity, finite subadditivity, and (2), (1), (3),
+\[
+  \mo(W\setminus E)\le \mo(U\setminus E_\varepsilon)+\mo(E_\varepsilon\setminus E)+\mo(V)
+  \le \varepsilon+\varepsilon+2\varepsilon=4\varepsilon.
+\]
+
+ Given any $\delta>0$, with $\varepsilon:=\delta/4$. This gives an open $W\supseteq E$ with $\mo(W\setminus E)\le\delta$, which is (ii). 
+
+In (vi)$\Rightarrow$(ii) qw cannot use $U$ alone. It covers $E_\varepsilon$ but may miss part of $E$. Outer regularity is what lets us replace the small leftover set $E\setminus E_\varepsilon$ by an open set of small measure.
